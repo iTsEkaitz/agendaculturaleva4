@@ -1,6 +1,4 @@
-"""Registro de modelos en el admin (opcional pero suma presentación)."""
 from django.contrib import admin
-
 from .models import Evento, Genero, Tag
 
 
