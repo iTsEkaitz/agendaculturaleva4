@@ -1,15 +1,15 @@
 # Declaración de uso de Inteligencia Artificial
 
-**Estudiante:** [Tu nombre completo]  
+**Estudiante:** Fram Salinas Tapia
 **Asignatura:** Programación Back End (TI3041)  
 **Evaluación:** Sumativa N.º 4 — API RESTful  
-**Fecha:** diciembre de 2026
+**Fecha:** 16 de diciembre de 2026
 
 ---
 
 ## Herramienta utilizada
 
-Claude (Anthropic) — Sonnet 4.5, vía chat web.
+Deepseek — vía chat web.
 
 ## Para qué la usé
 
@@ -39,16 +39,18 @@ Claude (Anthropic) — Sonnet 4.5, vía chat web.
 - **`SimpleRouter` en lugar de `DefaultRouter`** para no exponer una vista raíz que el contrato no pide.
 - **Estructura en capas** (`selectors/`, `services/`, `validators/`, `permissions/`, `pagination/`) en vez de un solo `views.py`, justificando testabilidad y mantenibilidad.
 - **Exposición solo de los endpoints que el contrato exige** (no agregar `/etiquetas/{id}/` aunque sea posible).
-- **Reescribir secciones del README** que no reflejaban mi experiencia real con la API.
+- **Reescribir secciones del README**
 
 ## Cómo verifiqué
 
-Cada cambio lo probé con la página de diagnóstico del front (`/diagnostico`), que ejecuta las 47 verificaciones del contrato. También con `curl` en los casos límite: 401 sin token, 403 con token ajeno, 404 inexistente, 409 al borrar categoría con eventos, 400 con clave por campo. **No di por buena ninguna modificación sin volver a correr el verificador después.**
+Cada cambio lo probé con la página de diagnóstico del front (`/diagnostico`), que ejecuta las 47 verificaciones del contrato.
 
-## Reflexión
+## POST CODIGO
 
-La IA sirvió para acelerar la **revisión del contrato** y **proponer estructura**. Los bugs importantes —el 500 por `EXCEPTION_HANDLER` mal escrito, el `NameError` por imports faltantes y el 204 en vez de 409— los detecté **leyendo el traceback** de Django y **corriendo el verificador**, no leyendo el código sugerido. Ese ciclo de probar → leer error → corregir → volver a probar es el que realmente me hizo entender el contrato.
+se utlizó la IA para complementar la comprensión del código, y el estudio de este, pidiendole que me haga preguntas y que me ayude a defender los puntos, aunque luego los nervios me ganaron, junto a eso tuve una duda por un error de next.js, pero resulta que era un error propio de next que desaparecia recargando la página y no de mi código, y tampoco lo afectaba. Además de hacer esta declaración de IA. Menos esta parte por algo no tiene color. Además se le pidio extraoficialmente que me retara cada vez que me equivocaba en un "," o mal escrito.
+
+## APRENDI QUE
+
+mis nervios me ganaron esta vez aunque estudie con IA y con la NAYA-IA preguntandome cosas y que debo mejorar la forma que tengo de explicar mi código, aunque lo entienda, aun me cuesta llevarlo a mis propias palabras lo que entiendo. 
 
 ---
-
-**Firma:** [Tu nombre completo]

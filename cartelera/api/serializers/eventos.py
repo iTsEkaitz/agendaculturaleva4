@@ -17,11 +17,11 @@ from cartelera.validators.evento import (
 )
 
 
-# ─── Serializers "breves" para anidar en la salida ───
+# ─── Serializers───
 
 
 class GeneroBreveSerializer(serializers.ModelSerializer):
-    #Se anida en EventoLecturaSerializer.categoria_detalle
+    #en EventoLecturaSerializer.categoria_detalle
 
     class Meta:
         model = Genero
@@ -30,7 +30,7 @@ class GeneroBreveSerializer(serializers.ModelSerializer):
 
 
 class TagBreveSerializer(serializers.ModelSerializer):
-    #Se anida en EventoLecturaSerializer.etiquetas_detalle
+    #en EventoLecturaSerializer.etiquetas_detalle
 
     class Meta:
         model = Tag
@@ -42,13 +42,6 @@ class TagBreveSerializer(serializers.ModelSerializer):
 
 
 class EventoLecturaSerializer(serializers.ModelSerializer):
-    """Salida exacta del contrato:
-
-    id, titulo, descripcion, lugar,
-    categoria, categoria_detalle,
-    etiquetas, etiquetas_detalle,
-    organizador
-    """
 
     categoria = serializers.IntegerField(source="genero_id", allow_null=True, read_only=True)
     categoria_detalle = GeneroBreveSerializer(source="genero", read_only=True)
@@ -75,14 +68,7 @@ class EventoLecturaSerializer(serializers.ModelSerializer):
 
 
 class EventoEscrituraSerializer(serializers.ModelSerializer):
-    """Entrada de E2 (crear), E4 (PUT) y E5 (PATCH).
-
-    - titulo, descripcion y lugar usan los validadores propios.
-    - categoria acepta null (allow_null=True) y es opcional.
-    - etiquetas acepta lista vacía y es opcional.
-    - organizador no está en `fields`  si el cliente lo envía, DRF lo ignora.
-    """
-
+    
     titulo = serializers.CharField(
         validators=[validar_titulo],
         error_messages={
